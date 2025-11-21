@@ -1,0 +1,41 @@
+# Apache configuration for FLC Management System
+
+# Enable error reporting (disable in production)
+# php_flag display_errors On
+# php_value error_reporting E_ALL
+
+# Prevent directory listing
+Options -Indexes
+
+# Enable rewrite engine
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /FLC/
+    
+    # Redirect to index if accessing root
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# PHP settings
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 1024M
+    php_value post_max_size 1024M
+    php_value max_execution_time 3600
+    php_value max_input_time 3600
+    php_value memory_limit 1024M
+</IfModule>
+
+# Create uploads directory if it doesn't exist
+<IfModule mod_rewrite.c>
+    RewriteCond %{REQUEST_URI} ^/FLC/uploads/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^uploads/(.*)$ - [F]
+</IfModule>

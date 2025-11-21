@@ -1,0 +1,4 @@
+# Deny direct access to uploaded files
+Order Deny,Allow
+Deny from all
+
